@@ -19,8 +19,8 @@ export default function SpotlightBackground() {
       className="pointer-events-none fixed inset-0 z-30 transition duration-300"
       style={{
         background: coords
-          ? `radial-gradient(600px at ${coords.x}px ${coords.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`
-          : "radial-gradient(600px at 50% 50%, rgba(29, 78, 216, 0.15), transparent 80%)",
+          ? `radial-gradient(650px at ${coords.x}px ${coords.y}px, var(--spotlight-color), transparent 80%)`
+          : "radial-gradient(650px at 50% 50%, var(--spotlight-color), transparent 80%)",
       }}
     />
   );

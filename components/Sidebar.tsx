@@ -63,44 +63,50 @@ export default function Sidebar({ profile, socialLinks }: SidebarProps) {
   };
 
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
+    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[44%] lg:flex-col lg:justify-between lg:py-20">
       <div>
         {/* Name, Title & Tagline */}
-        <h1 className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
-          <a href="/">{profile.name}</a>
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] backdrop-blur-sm mb-5">
+          <span className="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
+          <span className="font-mono tracking-tight">Portfolio</span>
+        </div>
+
+        <h1 className="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+          <a href="/" className="hover:opacity-90 transition-opacity">
+            {profile.name}
+          </a>
         </h1>
-        <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-200 sm:text-xl">
+        <h2 className="mt-3 text-base font-semibold tracking-tight text-[var(--accent-text)] sm:text-lg">
           {profile.title}
         </h2>
-        <p className="mt-4 max-w-xs leading-normal text-slate-400">
+        <p className="mt-4 max-w-sm leading-relaxed text-[var(--text-secondary)] text-sm sm:text-base">
           {profile.summary}
         </p>
 
         {/* Navigation Indicator & Jump Links */}
         <nav className="nav hidden lg:block" aria-label="In-page jump links">
-          <ul className="mt-16 w-max">
+          <ul className="mt-14 w-max space-y-1">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id}>
                   <a
-                    className={`group flex items-center py-3 ${isActive ? "active text-slate-200" : ""
-                      }`}
+                    className={`group flex items-center py-2.5 transition-all ${
+                      isActive
+                        ? "text-[var(--text-primary)]"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    }`}
                     href={`#${item.id}`}
                     onClick={(e) => handleNavClick(e, item.id)}
                   >
                     <span
-                      className={`nav-indicator mr-4 h-px transition-all motion-reduce:transition-none ${isActive
-                          ? "w-16 bg-slate-200"
-                          : "w-8 bg-slate-600 group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200"
-                        }`}
+                      className={`mr-4 h-px transition-all duration-300 motion-reduce:transition-none ${
+                        isActive
+                          ? "w-14 bg-[var(--accent)]"
+                          : "w-6 bg-[var(--border-strong)] group-hover:w-12 group-hover:bg-[var(--text-primary)]"
+                      }`}
                     />
-                    <span
-                      className={`nav-text text-xs font-bold uppercase tracking-widest ${isActive
-                          ? "text-slate-200"
-                          : "text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200"
-                        }`}
-                    >
+                    <span className="font-mono text-xs font-semibold uppercase tracking-widest">
                       {item.label}
                     </span>
                   </a>
@@ -112,11 +118,11 @@ export default function Sidebar({ profile, socialLinks }: SidebarProps) {
       </div>
 
       {/* Social Links */}
-      <ul className="ml-1 mt-8 flex items-center" aria-label="Social media">
+      <ul className="mt-8 flex items-center gap-3" aria-label="Social media">
         {socialLinks.map((social) => (
-          <li key={social.id} className="mr-5 shrink-0 text-xs">
+          <li key={social.id} className="shrink-0">
             <a
-              className="block text-slate-400 hover:text-slate-200 transition-colors"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent-text)] hover:shadow-sm"
               href={social.href}
               target="_blank"
               rel="noreferrer noopener"
@@ -124,7 +130,7 @@ export default function Sidebar({ profile, socialLinks }: SidebarProps) {
               title={social.label || social.name}
             >
               <span className="sr-only">{social.label || social.name}</span>
-              <SocialIcon name={social.name} className="h-6 w-6" />
+              <SocialIcon name={social.name} className="h-5 w-5" />
             </a>
           </li>
         ))}

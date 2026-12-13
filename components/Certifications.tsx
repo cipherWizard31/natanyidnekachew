@@ -15,29 +15,28 @@ export default function Certifications({ certifications }: CertificationsProps) 
     <section
       id="certifications"
       aria-label="Certifications & credentials"
-      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+      className="scroll-mt-24 border-b border-[var(--outline-variant)] pb-16"
     >
-      {/* Sticky Mobile Header */}
-      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">
+      <div className="mb-8">
+        <span className="font-mono text-xs uppercase tracking-wider text-[var(--primary)]">
+          04 // Credentials
+        </span>
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--on-surface)] mt-1">
           Certifications
         </h2>
       </div>
 
       <div>
-        <ol className="group/list">
+        <ol className="space-y-4">
           {certifications.map((cred) => (
-            <li key={cred.id} className="mb-10">
+            <li key={cred.id}>
               <div
                 onClick={() => setSelectedCert(cred)}
-                className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50 cursor-pointer"
+                className="apple-press group relative grid rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-lowest)] p-5 transition-colors hover:border-[var(--primary)] sm:grid-cols-8 sm:gap-8 md:gap-4 cursor-pointer"
               >
-                {/* Spotlight background */}
-                <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
-
                 {/* Left Year/Date header */}
                 <header
-                  className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2"
+                  className="z-10 mb-2 mt-1 font-mono text-xs font-medium uppercase tracking-wide text-[var(--text-muted)] sm:col-span-2"
                   aria-label={cred.year || cred.date}
                 >
                   {cred.year || cred.date}
@@ -45,34 +44,34 @@ export default function Certifications({ certifications }: CertificationsProps) 
 
                 {/* Right Content */}
                 <div className="z-10 sm:col-span-6">
-                  <h3 className="font-medium leading-snug text-slate-200">
-                    <span className="inline-flex items-baseline font-medium leading-tight text-slate-200 group-hover:text-teal-300 transition-colors text-base">
-                      <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
+                  <h3 className="font-semibold leading-snug text-[var(--text-primary)]">
+                    <span className="inline-flex items-baseline font-semibold leading-tight text-[var(--text-primary)] group-hover:text-[var(--accent-text)] transition-colors text-base">
+                      <span className="absolute inset-0 hidden rounded-2xl lg:block" />
                       <span>
                         {cred.title} ·{" "}
-                        <span className="inline-block text-slate-400 group-hover:text-teal-300">
+                        <span className="inline-block text-[var(--text-secondary)] group-hover:text-[var(--accent-text)]">
                           {cred.issuer}
                         </span>
                       </span>
                     </span>
                   </h3>
 
-                  <p className="mt-2 text-sm leading-normal text-slate-400">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {cred.description}
                   </p>
 
-                  <div className="mt-2 flex items-center gap-3 text-xs font-mono text-slate-500">
+                  <div className="mt-2 flex items-center gap-3 text-xs font-mono text-[var(--text-muted)]">
                     {cred.status && (
-                      <span className="text-teal-300/80">● {cred.status}</span>
+                      <span className="text-[var(--accent-text)]">● {cred.status}</span>
                     )}
                   </div>
 
                   {/* Skills */}
                   {cred.skills && cred.skills.length > 0 && (
-                    <ul className="mt-2 flex flex-wrap" aria-label="Skills covered">
+                    <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills covered">
                       {cred.skills.map((skill) => (
-                        <li key={skill} className="mr-1.5 mt-2">
-                          <div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">
+                        <li key={skill}>
+                          <div className="flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium leading-5 text-[var(--accent-text)]">
                             {skill}
                           </div>
                         </li>
@@ -91,44 +90,44 @@ export default function Certifications({ certifications }: CertificationsProps) 
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           onClick={() => setSelectedCert(null)}
         >
           <div
-            className="relative w-full max-w-lg rounded-lg border border-slate-700 bg-slate-900 p-6 text-slate-300 shadow-2xl"
+            className="relative w-full max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 text-[var(--text-secondary)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-teal-300">
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-text)]">
                   {selectedCert.issuer}
                 </span>
-                <h3 className="text-xl font-bold text-slate-100 mt-1">
+                <h3 className="text-xl font-bold text-[var(--text-primary)] mt-1">
                   {selectedCert.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
-                className="text-slate-400 hover:text-slate-100 p-1 rounded-md"
+                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1.5 rounded-lg hover:bg-[var(--bg-secondary)] transition-colors"
                 aria-label="Close modal"
               >
                 ✕
               </button>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
               {selectedCert.description}
             </p>
 
-            <div className="mt-5 pt-4 border-t border-slate-800 grid grid-cols-2 gap-3 text-xs font-mono">
+            <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] grid grid-cols-2 gap-3 text-xs font-mono">
               <div>
-                <span className="text-slate-500 block">Issued:</span>
-                <span className="text-slate-300">{selectedCert.date || selectedCert.year}</span>
+                <span className="text-[var(--text-muted)] block">Issued:</span>
+                <span className="text-[var(--text-primary)]">{selectedCert.date || selectedCert.year}</span>
               </div>
               <div>
-                <span className="text-slate-500 block">Status:</span>
-                <span className="text-teal-300">{selectedCert.status || "Active"}</span>
+                <span className="text-[var(--text-muted)] block">Status:</span>
+                <span className="text-[var(--accent-text)]">{selectedCert.status || "Active"}</span>
               </div>
             </div>
 
@@ -138,7 +137,7 @@ export default function Certifications({ certifications }: CertificationsProps) 
                   href={selectedCert.verify_url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 font-medium text-sm text-teal-300 hover:text-teal-200"
+                  className="inline-flex items-center gap-1.5 font-medium text-sm text-[var(--accent-text)] hover:opacity-80 transition-opacity"
                 >
                   <span>Verify Credential</span>
                   <Arrow external />

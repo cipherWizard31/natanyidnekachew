@@ -75,8 +75,8 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
     >
       {/* Sticky Mobile Header */}
-      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">
+      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-[var(--surface-translucent)] px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-[var(--on-surface)] lg:sr-only">
           Testimonials
         </h2>
       </div>
@@ -88,11 +88,11 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
               <li key={t.id} className="mb-12">
                 <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
                   {/* Spotlight background card on hover */}
-                  <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+                  <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-[var(--surface-low)] lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
 
                   {/* Left Column: Relationship / Date / Rating */}
                   <header
-                    className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2"
+                    className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--outline)] sm:col-span-2"
                     aria-label={t.relationship || "Colleague"}
                   >
                     <span>{t.relationship || "Endorsement"}</span>
@@ -103,19 +103,19 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
 
                   {/* Right Column: Content & Author */}
                   <div className="z-10 sm:col-span-6">
-                    <p className="text-sm leading-normal text-slate-300 italic">
+                    <p className="text-sm leading-normal text-[var(--on-surface-variant)] italic">
                       &ldquo;{t.content}&rdquo;
                     </p>
 
                     <div className="mt-3 flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-xs text-teal-300 shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-[var(--surface-low)] border border-[var(--outline-variant)] flex items-center justify-center font-bold text-xs text-[var(--primary)] shrink-0">
                         {t.name.charAt(0)}
                       </div>
                       <div>
-                        <h3 className="font-medium text-sm leading-snug text-slate-200">
+                        <h3 className="font-medium text-sm leading-snug text-[var(--on-surface)]">
                           {t.name}
                         </h3>
-                        <p className="text-xs font-mono text-slate-400">
+                        <p className="text-xs font-mono text-[var(--on-surface-variant)]">
                           {t.role}
                           {t.company ? ` · ${t.company}` : ""}
                         </p>
@@ -127,7 +127,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
             ))}
           </ul>
         ) : (
-          <div className="p-6 rounded-lg border border-slate-800 bg-slate-900/40 text-sm text-slate-500 mb-8">
+          <div className="p-6 rounded-lg border border-[var(--outline-variant)] bg-[var(--surface-lowest)]/40 text-sm text-[var(--outline)] mb-8">
             No approved testimonials yet. Be the first to leave a review!
           </div>
         )}
@@ -140,7 +140,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
               setIsModalOpen(true);
               setStatusMessage(null);
             }}
-            className="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 font-semibold group/link text-base cursor-pointer"
+            className="inline-flex items-baseline font-medium leading-tight text-[var(--on-surface)] hover:text-[var(--primary)] focus-visible:text-[var(--primary)] font-semibold group/link text-base cursor-pointer"
           >
             <span>
               Write a Testimonial{" "}
@@ -158,26 +158,26 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="relative w-full max-w-lg rounded-xl border border-slate-700 bg-slate-900 p-6 md:p-8 text-slate-300 shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-lg rounded-xl border border-[var(--outline-variant)] bg-[var(--surface-lowest)] p-6 md:p-8 text-[var(--on-surface-variant)] shadow-2xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between pb-4 border-b border-slate-800">
+            <div className="flex items-start justify-between pb-4 border-b border-[var(--outline-variant)]">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-teal-300">
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--primary)]">
                   Client &amp; Colleague Endorsement
                 </span>
-                <h3 className="text-xl font-bold text-slate-100 mt-1">
+                <h3 className="text-xl font-bold text-[var(--on-surface)] mt-1">
                   Leave a Testimonial
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-slate-100 p-1 rounded-md text-lg"
+                className="text-[var(--on-surface-variant)] hover:text-[var(--on-surface)] p-1 rounded-md text-lg"
                 aria-label="Close modal"
               >
                 ✕
@@ -188,7 +188,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
               <div
                 className={`mt-4 p-4 rounded-lg text-xs font-mono border ${
                   statusMessage.type === "success"
-                    ? "bg-teal-400/10 text-teal-300 border-teal-400/30"
+                    ? "bg-[var(--primary)]/10 text-[var(--primary)] border-teal-400/30"
                     : "bg-red-950/40 text-red-300 border-red-800/40"
                 }`}
               >
@@ -199,7 +199,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 uppercase tracking-wide mb-1.5">
+                  <label className="block text-xs font-mono text-[var(--on-surface-variant)] uppercase tracking-wide mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -210,12 +210,12 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                       setFormData({ ...formData, name: e.target.value })
                     }
                     placeholder="e.g. Sarah Jenkins"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-200 focus:border-teal-300 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--surface-low)] border border-[var(--outline-variant)] text-sm text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 uppercase tracking-wide mb-1.5">
+                  <label className="block text-xs font-mono text-[var(--on-surface-variant)] uppercase tracking-wide mb-1.5">
                     Your Role / Title *
                   </label>
                   <input
@@ -226,14 +226,14 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                       setFormData({ ...formData, role: e.target.value })
                     }
                     placeholder="e.g. VP of Engineering"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-200 focus:border-teal-300 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--surface-low)] border border-[var(--outline-variant)] text-sm text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 uppercase tracking-wide mb-1.5">
+                  <label className="block text-xs font-mono text-[var(--on-surface-variant)] uppercase tracking-wide mb-1.5">
                     Company / Organization
                   </label>
                   <input
@@ -243,12 +243,12 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                       setFormData({ ...formData, company: e.target.value })
                     }
                     placeholder="e.g. HyperScale Labs"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-200 focus:border-teal-300 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--surface-low)] border border-[var(--outline-variant)] text-sm text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 uppercase tracking-wide mb-1.5">
+                  <label className="block text-xs font-mono text-[var(--on-surface-variant)] uppercase tracking-wide mb-1.5">
                     Working Relationship
                   </label>
                   <input
@@ -258,13 +258,13 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                       setFormData({ ...formData, relationship: e.target.value })
                     }
                     placeholder="e.g. Managed Natan directly"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-200 focus:border-teal-300 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--surface-low)] border border-[var(--outline-variant)] text-sm text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-400 uppercase tracking-wide mb-1.5">
+                <label className="block text-xs font-mono text-[var(--on-surface-variant)] uppercase tracking-wide mb-1.5">
                   Testimonial / Endorsement *
                 </label>
                 <textarea
@@ -275,15 +275,15 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                     setFormData({ ...formData, content: e.target.value })
                   }
                   placeholder="Share your experience working with Natan on distributed systems, backend engineering, or system design..."
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-200 focus:border-teal-300 focus:outline-none resize-y"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--surface-low)] border border-[var(--outline-variant)] text-sm text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none resize-y"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-slate-400 uppercase tracking-wide mb-1.5">
+                <label className="block text-xs font-mono text-[var(--on-surface-variant)] uppercase tracking-wide mb-1.5">
                   Rating *
                 </label>
-                <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-700/80">
+                <div className="p-3.5 rounded-lg bg-[var(--surface-low)] border border-[var(--outline-variant)]/80">
                   <InteractiveStarRating
                     value={formData.rating}
                     onChange={(val) => setFormData({ ...formData, rating: val })}
@@ -292,18 +292,18 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                 </div>
               </div>
 
-              <div className="pt-4 flex items-center justify-end gap-3 border-t border-slate-800">
+              <div className="pt-4 flex items-center justify-end gap-3 border-t border-[var(--outline-variant)]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-xs font-mono text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+                  className="px-4 py-2 rounded-lg text-xs font-mono text-[var(--on-surface-variant)] hover:text-[var(--on-surface)] hover:bg-[var(--surface-low)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-lg bg-teal-400 text-slate-900 font-mono text-xs font-bold hover:bg-teal-300 transition-colors disabled:opacity-50"
+                  className="px-5 py-2 rounded-lg bg-[var(--primary)] text-[var(--on-primary)] font-mono text-xs font-bold hover:bg-[var(--primary-container)] transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? "Submitting..." : "Submit for Review"}
                 </button>

@@ -713,41 +713,161 @@ export default function CMSClient({
           : isSavingAbout;
 
   return (
-    <div className="min-h-screen bg-[#0b1326] text-[#dae2fd] font-sans antialiased flex flex-col selection:bg-[#5eead4] selection:text-[#00675b]">
-      {/* Top Header */}
-      <header className="sticky top-0 z-50 h-16 border-b border-[#2d3449]/60 bg-[#060e20]/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4 sm:gap-6 min-w-0">
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#5eead4] animate-pulse shadow-[0_0_12px_#5eead4]" />
-            <span className="font-mono text-xs sm:text-sm tracking-wide font-medium text-[#dae2fd] whitespace-nowrap">
-              NATAN YIDNEKACHEW{" "}
-              <span className="text-[#5eead4] font-semibold">//</span> CMS STUDIO
-            </span>
+    <div className="min-h-screen bg-[var(--surface)] text-[var(--on-surface)] font-sans antialiased flex flex-col lg:flex-row selection:bg-[var(--secondary-container)] selection:text-[var(--on-secondary-container)]">
+      {/* Persistent Left Sidebar (240px on desktop, Stitch ChenCMS style) */}
+      <aside className="w-full lg:w-[240px] lg:min-h-screen shrink-0 bg-[var(--surface-lowest)] border-b lg:border-b-0 lg:border-r border-[var(--outline-variant)] lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between z-40">
+        <div>
+          {/* Brand Header */}
+          <div className="h-16 px-5 border-b border-[var(--outline-variant)] flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 bg-[var(--primary)] inline-block rounded-none" aria-hidden="true" />
+              <span className="font-display text-base font-semibold text-[var(--on-surface)] tracking-tight">
+                NatanCMS
+              </span>
+              <span className="font-mono text-[11px] text-[var(--primary)] bg-[var(--secondary-container)] px-1.5 py-0.5 rounded-sm font-medium">
+                Admin
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 lg:hidden">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
+              <span className="font-mono text-[11px] text-[var(--on-surface-variant)]">Live</span>
+            </div>
           </div>
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-[#131b2e] border border-[#2d3449]/60 shrink-0 shadow-inner">
-            <span className="w-2 h-2 rounded-full bg-[#5eead4] shadow-[0_0_6px_#5eead4]" />
-            <span className="font-mono text-[11px] text-[#bbcac5] whitespace-nowrap">
-              Sync: <span className="text-[#5eead4] font-medium">SQLite Live</span>
-            </span>
-          </div>
+
+          {/* Vertical Module Navigation */}
+          <nav className="flex lg:flex-col p-3 gap-1 overflow-x-auto lg:overflow-x-visible">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("about");
+                setToast(null);
+              }}
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center gap-3 shrink-0 whitespace-nowrap ${
+                activeTab === "about"
+                  ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
+                  : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
+              }`}
+            >
+              <span className="material-symbols-outlined text-[18px] shrink-0">badge</span>
+              <span>About / Profile</span>
+            </button>
+
+            <div className="hidden lg:block px-3 pt-4 pb-1">
+              <span className="font-mono text-[11px] text-[var(--on-surface-variant)] uppercase tracking-wider">
+                Content
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("projects");
+                setToast(null);
+              }}
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${
+                activeTab === "projects"
+                  ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
+                  : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-[18px] shrink-0">folder_code</span>
+                <span>Projects</span>
+              </span>
+              <span className="font-mono text-xs tabular-nums opacity-80">{projectsList.length}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("experience");
+                setToast(null);
+              }}
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${
+                activeTab === "experience"
+                  ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
+                  : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-[18px] shrink-0">history_edu</span>
+                <span>Experience</span>
+              </span>
+              <span className="font-mono text-xs tabular-nums opacity-80">{experiencesList.length}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("certifications");
+                setToast(null);
+              }}
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${
+                activeTab === "certifications"
+                  ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
+                  : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-[18px] shrink-0">verified</span>
+                <span>Certificates</span>
+              </span>
+              <span className="font-mono text-xs tabular-nums opacity-80">{certificationsList.length}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("skills");
+                setToast(null);
+              }}
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center gap-3 shrink-0 whitespace-nowrap ${
+                activeTab === "skills"
+                  ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
+                  : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
+              }`}
+            >
+              <span className="material-symbols-outlined text-[18px] shrink-0">memory</span>
+              <span>Tech Arsenal</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("testimonials");
+                setToast(null);
+                refreshTestimonials();
+              }}
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${
+                activeTab === "testimonials"
+                  ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
+                  : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-[18px] shrink-0">format_quote</span>
+                <span>Testimonials</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                {testimonialsList.filter((t) => t.status === "pending").length > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-sm bg-amber-500/20 text-amber-600 dark:text-amber-300 text-[10px] font-mono font-bold">
+                    {testimonialsList.filter((t) => t.status === "pending").length}
+                  </span>
+                )}
+                <span className="font-mono text-xs tabular-nums opacity-80">{testimonialsList.length}</span>
+              </span>
+            </button>
+          </nav>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <Link
-            href="/"
-            target="_blank"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono text-[#94a3b8] hover:text-[#dae2fd] hover:bg-[#131b2e] border border-transparent hover:border-[#2d3449]/60 transition-all whitespace-nowrap"
-          >
-            <span>View Live Site</span>
-            <span className="material-symbols-outlined text-[15px]">north_east</span>
-          </Link>
-
+        {/* Sidebar Footer Actions */}
+        <div className="hidden lg:flex flex-col border-t border-[var(--outline-variant)] p-3 gap-2">
           {activeTab !== "skills" && (
             <button
               onClick={currentSaveHandler}
               disabled={currentSaveLoading}
               type="button"
-              className="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#5eead4] hover:bg-[#b5fff0] text-[#00675b] text-xs font-mono font-semibold transition-all shadow-[0_0_18px_-4px_rgba(94,234,212,0.35)] active:scale-95 disabled:opacity-50 whitespace-nowrap"
+              className="apple-press w-full flex items-center justify-center gap-2 px-3 py-2 rounded-sm bg-[var(--primary)] hover:bg-[var(--primary-container)] text-[var(--on-primary)] text-xs font-mono font-medium transition-colors disabled:opacity-50"
             >
               <span className="material-symbols-outlined text-[16px]">
                 {currentSaveLoading ? "sync" : "cloud_upload"}
@@ -759,133 +879,52 @@ export default function CMSClient({
               </span>
             </button>
           )}
+          <Link
+            href="/"
+            target="_blank"
+            className="apple-press flex items-center justify-between px-3 py-2 rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-low)] text-xs font-medium text-[var(--primary)] hover:border-[var(--primary)] transition-colors"
+          >
+            <span>View Public Site</span>
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          </Link>
         </div>
-      </header>
-
-      {/* Navigation Module Tabs */}
-      <div className="border-b border-[#2d3449]/60 bg-[#060e20]/80 px-4 sm:px-6 py-2.5 sticky top-16 z-40 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <nav className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 w-full md:w-auto">
-            {/* About Tab — matches portfolio order: 1st */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("about");
-                setToast(null);
-              }}
-              className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${activeTab === "about"
-                ? "bg-[#1d273d] text-[#5eead4] font-medium shadow-[0_2px_12px_rgba(0,0,0,0.3)] border border-[#5eead4]/40"
-                : "text-[#bbcac5] hover:text-[#dae2fd] hover:bg-[#131b2e]/70 border border-transparent"
-                }`}
-            >
-              <span className="material-symbols-outlined text-[16px] shrink-0">badge</span>
-              <span className="whitespace-nowrap">About Section</span>
-            </button>
-
-
-
-            {/* Projects Tab — matches portfolio order: 3rd */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("projects");
-                setToast(null);
-              }}
-              className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${activeTab === "projects"
-                ? "bg-[#1d273d] text-[#5eead4] font-medium shadow-[0_2px_12px_rgba(0,0,0,0.3)] border border-[#5eead4]/40"
-                : "text-[#bbcac5] hover:text-[#dae2fd] hover:bg-[#131b2e]/70 border border-transparent"
-                }`}
-            >
-              <span className="material-symbols-outlined text-[16px] shrink-0">terminal</span>
-              <span className="whitespace-nowrap">Projects ({projectsList.length})</span>
-            </button>
-
-            {/* Experience Tab — matches portfolio order: 4th */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("experience");
-                setToast(null);
-              }}
-              className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${activeTab === "experience"
-                ? "bg-[#1d273d] text-[#5eead4] font-medium shadow-[0_2px_12px_rgba(0,0,0,0.3)] border border-[#5eead4]/40"
-                : "text-[#bbcac5] hover:text-[#dae2fd] hover:bg-[#131b2e]/70 border border-transparent"
-                }`}
-            >
-              <span className="material-symbols-outlined text-[16px] shrink-0">history_edu</span>
-              <span className="whitespace-nowrap">Experience ({experiencesList.length})</span>
-            </button>
-
-            {/* Certifications Tab — matches portfolio order: 5th */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("certifications");
-                setToast(null);
-              }}
-              className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${activeTab === "certifications"
-                ? "bg-[#1d273d] text-[#5eead4] font-medium shadow-[0_2px_12px_rgba(0,0,0,0.3)] border border-[#5eead4]/40"
-                : "text-[#bbcac5] hover:text-[#dae2fd] hover:bg-[#131b2e]/70 border border-transparent"
-                }`}
-            >
-              <span className="material-symbols-outlined text-[16px] shrink-0">verified</span>
-              <span className="whitespace-nowrap">Certifications ({certificationsList.length})</span>
-            </button>
-
-            {/* Technical Arsenal & Writing Tab */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("skills");
-                setToast(null);
-              }}
-              className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${activeTab === "skills"
-                ? "bg-[#1d273d] text-[#5eead4] font-medium shadow-[0_2px_12px_rgba(0,0,0,0.3)] border border-[#5eead4]/40"
-                : "text-[#bbcac5] hover:text-[#dae2fd] hover:bg-[#131b2e]/70 border border-transparent"
-                }`}
-            >
-              <span className="material-symbols-outlined text-[16px] shrink-0">memory</span>
-              <span className="whitespace-nowrap">Technical Arsenal</span>
-            </button>
-
-            {/* Testimonials Review Tab */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("testimonials");
-                setToast(null);
-                refreshTestimonials();
-              }}
-              className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${activeTab === "testimonials"
-                ? "bg-[#1d273d] text-[#5eead4] font-medium shadow-[0_2px_12px_rgba(0,0,0,0.3)] border border-[#5eead4]/40"
-                : "text-[#bbcac5] hover:text-[#dae2fd] hover:bg-[#131b2e]/70 border border-transparent"
-                }`}
-            >
-              <span className="material-symbols-outlined text-[16px] shrink-0">rate_review</span>
-              <span className="whitespace-nowrap">
-                Testimonials Review ({testimonialsList.length})
-              </span>
-              {testimonialsList.filter((t) => t.status === "pending").length > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">
-                  {testimonialsList.filter((t) => t.status === "pending").length} new
-                </span>
-              )}
-            </button>
-          </nav>
-
-          <div className="hidden lg:flex items-center gap-2 text-xs font-mono text-[#94a3b8] pl-4 border-l border-[#2d3449]/40 shrink-0">
-            <span className="text-[#5eead4]">●</span>
-            <span className="whitespace-nowrap">Module: {activeTab.toUpperCase()}</span>
-          </div>
-        </div>
-      </div>
+      </aside>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-6 md:p-8">
+      <main className="flex-1 min-w-0 max-w-6xl w-full mx-auto p-6 md:p-10">
+        {/* Mobile Save Bar */}
+        <div className="flex lg:hidden items-center justify-between gap-3 mb-6 pb-4 border-b border-[var(--border-subtle)]">
+          <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+            Module: <span className="text-[var(--text-primary)] font-semibold">{activeTab}</span>
+          </span>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              target="_blank"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-mono text-[var(--text-secondary)] border border-[var(--border-subtle)] bg-[var(--bg-card)]"
+            >
+              <span>Live</span>
+              <span className="material-symbols-outlined text-[14px]">north_east</span>
+            </Link>
+            {activeTab !== "skills" && (
+              <button
+                onClick={currentSaveHandler}
+                disabled={currentSaveLoading}
+                type="button"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-mono font-semibold disabled:opacity-50"
+              >
+                <span className="material-symbols-outlined text-[15px]">
+                  {currentSaveLoading ? "sync" : "cloud_upload"}
+                </span>
+                <span>{currentSaveLoading ? "Saving..." : "Save"}</span>
+              </button>
+            )}
+          </div>
+        </div>
         {toast && (
           <div
             className={`mb-6 p-4 rounded-xl font-mono text-xs flex items-center justify-between border ${toast.type === "success"
-              ? "bg-[#5eead4]/10 text-[#5eead4] border-[#5eead4]/30"
+              ? "bg-[var(--primary)]/10 text-[var(--primary)] border-[var(--primary)]/30"
               : "bg-red-950/40 text-red-300 border-red-800/40"
               }`}
           >
@@ -895,7 +934,7 @@ export default function CMSClient({
               </span>
               <span>{toast.text}</span>
             </div>
-            <button onClick={() => setToast(null)} className="text-[#94a3b8] hover:text-[#dae2fd]">
+            <button onClick={() => setToast(null)} className="text-[var(--on-surface-variant)] hover:text-[var(--on-surface)]">
               <span className="material-symbols-outlined text-[16px]">close</span>
             </button>
           </div>

@@ -38,7 +38,7 @@ export default function ArchivePage() {
       <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-24">
         <a
           href="#content"
-          className="absolute left-0 top-0 block -translate-x-full rounded bg-teal-300 px-4 py-3 text-sm font-bold uppercase tracking-widest text-slate-900 focus-visible:translate-x-0 focus-visible:text-slate-900 z-50 transition"
+          className="absolute left-0 top-0 block -translate-x-full rounded bg-[var(--accent)] px-4 py-3 text-sm font-bold uppercase tracking-widest text-white focus-visible:translate-x-0 z-50 transition"
         >
           Skip to Content
         </a>
@@ -46,7 +46,7 @@ export default function ArchivePage() {
         {/* Back Link */}
         <Link
           href="/"
-          className="group mb-2 inline-flex items-center font-semibold leading-tight text-teal-300 text-sm hover:underline"
+          className="group mb-3 inline-flex items-center font-semibold leading-tight text-[var(--accent-text)] text-sm hover:underline"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -65,27 +65,27 @@ export default function ArchivePage() {
         </Link>
 
         {/* Page Title */}
-        <h1 id="content" className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
+        <h1 id="content" className="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
           All Projects
         </h1>
 
         {/* Responsive Table */}
-        <div className="mt-12 overflow-x-auto">
+        <div className="mt-12 overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] backdrop-blur-sm">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="sticky top-0 z-10 border-b border-slate-300/10 bg-slate-900/75 px-6 py-5 backdrop-blur">
+            <thead className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-sidebar)] px-6 py-5 backdrop-blur-md">
               <tr>
-                <th className="py-4 pr-8 text-sm font-semibold text-slate-200">Year</th>
-                <th className="py-4 pr-8 text-sm font-semibold text-slate-200">Project</th>
-                <th className="hidden py-4 pr-8 text-sm font-semibold text-slate-200 lg:table-cell">
+                <th className="py-4 pl-6 pr-8 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">Year</th>
+                <th className="py-4 pr-8 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">Project</th>
+                <th className="hidden py-4 pr-8 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] lg:table-cell">
                   Made at
                 </th>
-                <th className="hidden py-4 pr-8 text-sm font-semibold text-slate-200 lg:table-cell">
+                <th className="hidden py-4 pr-8 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] lg:table-cell">
                   Built with
                 </th>
-                <th className="py-4 text-sm font-semibold text-slate-200">Link</th>
+                <th className="py-4 pr-6 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">Link</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-300/10">
+            <tbody className="divide-y divide-[var(--border-subtle)]">
               {projects.map((project) => {
                 const year = project.year || "2024";
                 const madeAt = project.made_at || "Personal";
@@ -95,7 +95,7 @@ export default function ArchivePage() {
                 return (
                   <tr
                     key={project.id}
-                    className="border-b border-slate-300/10 last:border-none transition hover:bg-slate-800/50"
+                    className="transition hover:bg-[var(--bg-card-hover)]"
                   >
                     {/* Year */}
                     <td className="py-4 pr-4 align-top text-sm font-mono text-slate-400">

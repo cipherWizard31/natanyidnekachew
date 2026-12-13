@@ -11,26 +11,25 @@ export default function Experience({ experiences, resumeUrl }: ExperienceProps) 
     <section
       id="experience"
       aria-label="Experience"
-      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+      className="scroll-mt-24 border-b border-[var(--outline-variant)] pb-16"
     >
-      {/* Sticky Mobile Header */}
-      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">
-          Experience
+      <div className="mb-8">
+        <span className="font-mono text-xs uppercase tracking-wider text-[var(--primary)]">
+          02 // Experience
+        </span>
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--on-surface)] mt-1">
+          Career History
         </h2>
       </div>
 
       <div>
-        <ol className="group/list">
+        <ol className="space-y-4">
           {experiences.map((exp) => (
-            <li key={exp.id} className="mb-12">
-              <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-                {/* Hover spotlight card backdrop */}
-                <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
-
+            <li key={exp.id}>
+              <div className="apple-press group relative grid rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-lowest)] p-5 transition-colors hover:border-[var(--primary)] sm:grid-cols-8 sm:gap-8 md:gap-4">
                 {/* Period / Timeline Date */}
                 <header
-                  className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2"
+                  className="z-10 mb-2 mt-1 font-mono text-xs font-medium uppercase tracking-wide text-[var(--text-muted)] sm:col-span-2"
                   aria-label={exp.period}
                 >
                   {exp.period}
@@ -38,16 +37,16 @@ export default function Experience({ experiences, resumeUrl }: ExperienceProps) 
 
                 {/* Content */}
                 <div className="z-10 sm:col-span-6">
-                  <h3 className="font-medium leading-snug text-slate-200">
+                  <h3 className="font-semibold leading-snug text-[var(--text-primary)]">
                     <div>
                       <a
-                        className="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 group/link text-base"
+                        className="inline-flex items-baseline font-semibold leading-tight text-[var(--text-primary)] hover:text-[var(--accent-text)] focus-visible:text-[var(--accent-text)] group/link text-base transition-colors"
                         href={exp.company_url || "#"}
                         target={exp.company_url ? "_blank" : undefined}
                         rel={exp.company_url ? "noreferrer noopener" : undefined}
                         aria-label={`${exp.role} at ${exp.company} (opens in a new tab)`}
                       >
-                        <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
+                        <span className="absolute inset-0 hidden rounded-2xl lg:block" />
                         <span>
                           {exp.role} ·{" "}
                           <span className="inline-block">
@@ -60,21 +59,21 @@ export default function Experience({ experiences, resumeUrl }: ExperienceProps) 
                   </h3>
 
                   {exp.tagline && (
-                    <div className="text-xs font-mono text-slate-500 mt-1" aria-hidden="true">
+                    <div className="text-xs font-mono text-[var(--text-muted)] mt-1" aria-hidden="true">
                       {exp.tagline}
                     </div>
                   )}
 
-                  <p className="mt-2 text-sm leading-normal text-slate-400">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {exp.description}
                   </p>
 
                   {/* Skills / Technology Pills */}
                   {exp.skills && exp.skills.length > 0 && (
-                    <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
+                    <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
                       {exp.skills.map((skill) => (
-                        <li key={skill} className="mr-1.5 mt-2">
-                          <div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">
+                        <li key={skill}>
+                          <div className="flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium leading-5 text-[var(--accent-text)]">
                             {skill}
                           </div>
                         </li>
@@ -88,9 +87,9 @@ export default function Experience({ experiences, resumeUrl }: ExperienceProps) 
         </ol>
 
         {/* View Full Résumé Link */}
-        <div className="mt-12">
+        <div className="mt-10">
           <a
-            className="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 font-semibold group/link text-base"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent-text)] transition-all group/link"
             href={resumeUrl || "/resume.pdf"}
             target="_blank"
             rel="noreferrer noopener"
