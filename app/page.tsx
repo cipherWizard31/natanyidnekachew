@@ -194,7 +194,7 @@ export default function Home() {
 
         {/* Main Content Sections */}
         <div id="content" className="max-w-[1200px] mx-auto px-6 py-16 md:py-20 space-y-20 md:space-y-28">
-          <About about={data.about} />
+          <About about={data.about} skillCategories={data.skillCategories} />
           <Experience experiences={data.experiences} resumeUrl={data.profile.resume_url} />
           <Projects projects={data.projects} />
           <Certifications certifications={data.certifications} />

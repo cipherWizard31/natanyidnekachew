@@ -1,10 +1,11 @@
-import type { AboutData } from "@/lib/portfolio";
+import type { AboutData, SkillCategoryData } from "@/lib/portfolio";
 
 interface AboutProps {
   about: AboutData;
+  skillCategories?: SkillCategoryData[];
 }
 
-export default function About({ about }: AboutProps) {
+export default function About({ about, skillCategories = [] }: AboutProps) {
   return (
     <section
       id="about"
@@ -25,6 +26,28 @@ export default function About({ about }: AboutProps) {
         {about.paragraph2 && <p>{about.paragraph2}</p>}
         {about.paragraph3 && <p>{about.paragraph3}</p>}
       </div>
+
+      {/* Coding Frameworks & Technical Arsenal */}
+      {skillCategories.length > 0 && (
+        <div className="mt-8 space-y-5">
+          {skillCategories.map((cat) => (
+            <div key={cat.id}>
+              <div className="font-mono text-sm uppercase tracking-wider text-[var(--primary)] mb-2">
+                {cat.title}
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {cat.skills.map((skill) => (
+                  <li key={skill}>
+                    <span className="inline-flex items-center rounded-sm bg-[var(--secondary-container)] px-3 py-1 text-sm font-medium text-[var(--on-secondary-container)]">
+                      {skill}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
 
 
     </section>

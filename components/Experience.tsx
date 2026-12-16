@@ -29,7 +29,7 @@ export default function Experience({ experiences, resumeUrl }: ExperienceProps) 
               <div className="apple-press group relative grid rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-lowest)] p-5 transition-colors hover:border-[var(--primary)] sm:grid-cols-8 sm:gap-8 md:gap-4">
                 {/* Period / Timeline Date */}
                 <header
-                  className="z-10 mb-2 mt-1 font-mono text-xs font-medium uppercase tracking-wide text-[var(--text-muted)] sm:col-span-2"
+                  className="z-10 mb-2 mt-0.5 font-display text-base sm:text-lg font-semibold tracking-tight text-[var(--primary)] tabular-nums sm:col-span-2"
                   aria-label={exp.period}
                 >
                   {exp.period}

@@ -354,13 +354,15 @@ export default function CMSClient({
   };
 
   const handleAddCertSkill = () => {
-    if (!newCertSkill.trim()) return;
-    if (!certForm.skills.includes(newCertSkill.trim())) {
-      setCertForm((prev) => ({
-        ...prev,
-        skills: [...prev.skills, newCertSkill.trim()],
-      }));
-    }
+    const incoming = newCertSkill
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (incoming.length === 0) return;
+    setCertForm((prev) => ({
+      ...prev,
+      skills: [...prev.skills, ...incoming.filter((s) => !prev.skills.includes(s))],
+    }));
     setNewCertSkill("");
   };
 
@@ -562,13 +564,15 @@ export default function CMSClient({
   };
 
   const handleAddProjectTag = () => {
-    if (!newProjectTag.trim()) return;
-    if (!projectForm.skills.includes(newProjectTag.trim())) {
-      setProjectForm((prev) => ({
-        ...prev,
-        skills: [...prev.skills, newProjectTag.trim()],
-      }));
-    }
+    const incoming = newProjectTag
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (incoming.length === 0) return;
+    setProjectForm((prev) => ({
+      ...prev,
+      skills: [...prev.skills, ...incoming.filter((s) => !prev.skills.includes(s))],
+    }));
     setNewProjectTag("");
   };
 
