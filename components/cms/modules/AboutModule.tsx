@@ -1,10 +1,13 @@
 "use client";
 
 import type { AboutData } from "../types";
+import type { SocialLinkData } from "@/lib/portfolio";
 
 interface Props {
   aboutData: AboutData;
   initialAbout: AboutData;
+  socialLinks?: SocialLinkData[];
+  onSocialLinksChange?: (links: SocialLinkData[]) => void;
   isSaving: boolean;
   onChange: (updated: AboutData) => void;
   onDiscard: () => void;
@@ -14,6 +17,8 @@ interface Props {
 export default function AboutModule({
   aboutData,
   initialAbout,
+  socialLinks = [],
+  onSocialLinksChange,
   isSaving,
   onChange,
   onDiscard,
@@ -27,33 +32,33 @@ export default function AboutModule({
       {/* ── Live Preview ─────────────────────────────────────────── */}
       <div className="lg:col-span-5 flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold text-[#dae2fd] flex items-center gap-2">
-            <span className="material-symbols-outlined text-[#5eead4] text-[18px]">visibility</span>
+          <h2 className="text-base font-semibold text-[var(--on-surface)] flex items-center gap-2">
+            <span className="material-symbols-outlined text-[var(--primary)] text-[18px]">visibility</span>
             <span>Real-Time Preview</span>
           </h2>
         </div>
 
-        <div className="p-6 rounded-2xl bg-[#171f33]/60 border border-[#2d3449]/60 shadow-lg space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#2d3449]/40">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#5eead4] font-medium">
+        <div className="p-6 rounded-sm bg-[var(--surface-low)]/60 border border-[var(--outline-variant)]/60  space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--outline-variant)]/40">
+            <span className="font-mono text-xs uppercase tracking-wider text-[var(--primary)] font-medium">
               About Me
             </span>
           </div>
 
-          <div className="space-y-3 text-xs text-[#bbcac5] leading-relaxed">
+          <div className="space-y-3 text-xs text-[var(--on-surface-variant)] leading-relaxed">
             <p className="line-clamp-4">{aboutData.paragraph1}</p>
             <p className="line-clamp-4">{aboutData.paragraph2}</p>
             <p className="line-clamp-3">{aboutData.paragraph3}</p>
           </div>
 
           {/*  Stats Widget Preview */}
-          <div className="mt-4 p-3.5 rounded-xl bg-[#131b2e] border border-[#2d3449] shadow-sm">
-            <div className="flex items-center justify-between pb-2 border-b border-[#222a3d]">
-              <span className="font-mono text-[10px] text-[#94a3b8] uppercase tracking-wider flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#5eead4] animate-pulse" />
+          <div className="mt-4 p-3.5 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)] shadow-sm">
+            <div className="flex items-center justify-between pb-2 border-b border-[var(--surface-container)]">
+              <span className="font-mono text-[10px] text-[var(--on-surface-variant)] uppercase tracking-wider flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] animate-pulse" />
                 Stats &amp; Impact
               </span>
-              <span className="font-mono text-[10px] text-[#5eead4] font-medium">
+              <span className="font-mono text-[10px] text-[var(--primary)] font-medium">
                 {aboutData.stat_experience || "6+ Yrs"} {aboutData.stat_experience_label || "Experience"}
               </span>
             </div>
@@ -61,10 +66,10 @@ export default function AboutModule({
               {[
                 { label: aboutData.stat_apps_label || "Apps Built", value: aboutData.stat_projects || "12+", color: "text-[#e2e8f0]" },
                 { label: aboutData.stat_tech_label || "Tech", value: aboutData.stat_users || "50K+", color: "text-[#e2e8f0]" },
-                { label: aboutData.stat_users_label || "Total Users", value: aboutData.stat_uptime || "99.99%", color: "text-[#5eead4]" },
+                { label: aboutData.stat_users_label || "Total Users", value: aboutData.stat_uptime || "99.99%", color: "text-[var(--primary)]" },
               ].map(({ label, value, color }) => (
                 <div key={label}>
-                  <span className="font-mono text-[10px] text-[#94a3b8] block truncate">{label}</span>
+                  <span className="font-mono text-[10px] text-[var(--on-surface-variant)] block truncate">{label}</span>
                   <span className={`font-mono text-xs font-semibold ${color}`}>{value}</span>
                 </div>
               ))}
@@ -74,11 +79,11 @@ export default function AboutModule({
       </div>
 
       {/* ── Edit Form ────────────────────────────────────────────── */}
-      <div className="lg:col-span-7 p-6 md:p-8 rounded-2xl bg-[#131b2e] border border-[#2d3449]/60 shadow-xl space-y-6">
-        <div className="flex items-center justify-between border-b border-[#2d3449]/50 pb-4">
+      <div className="lg:col-span-7 p-6 md:p-8 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)]/60  space-y-6">
+        <div className="flex items-center justify-between border-b border-[var(--outline-variant)]/50 pb-4">
           <div>
-            <span className="text-xs font-mono text-[#94a3b8]">CONTENT</span>
-            <h3 className="text-lg font-semibold text-[#dae2fd]">
+            <span className="text-xs font-mono text-[var(--on-surface-variant)]">CONTENT</span>
+            <h3 className="text-lg font-semibold text-[var(--on-surface)]">
               Edit About Narrative &amp; Client Stats
             </h3>
           </div>
@@ -86,14 +91,14 @@ export default function AboutModule({
             <button
               type="button"
               onClick={onDiscard}
-              className="px-3.5 py-1.5 rounded-lg border border-[#2d3449] hover:bg-[#171f33] text-xs font-mono text-[#dae2fd] transition-colors"
+              className="px-3.5 py-1.5 rounded-sm border border-[var(--outline-variant)] hover:bg-[var(--surface-low)] text-xs font-mono text-[var(--on-surface)] transition-colors"
             >
               Discard
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="px-4 py-1.5 rounded-lg bg-[#5eead4] text-[#00675b] text-xs font-mono font-semibold hover:bg-[#b5fff0] transition-all disabled:opacity-50"
+              className="px-4 py-1.5 rounded-sm bg-[var(--primary)] text-[var(--on-primary)] text-xs font-mono font-semibold hover:bg-[var(--primary-container)] transition-all disabled:opacity-50"
             >
               {isSaving ? "Saving..." : "Save"}
             </button>
@@ -109,7 +114,7 @@ export default function AboutModule({
           ] as const
         ).map(({ name, label, rows }) => (
           <div key={name} className="space-y-1.5">
-            <label className="text-xs font-mono text-[#94a3b8] uppercase tracking-wide">
+            <label className="text-xs font-mono text-[var(--on-surface-variant)] uppercase tracking-wide">
               {label}
             </label>
             <textarea
@@ -117,15 +122,15 @@ export default function AboutModule({
               rows={rows}
               value={aboutData[name]}
               onChange={(e) => onChange({ ...aboutData, [name]: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl bg-[#0b1326] border border-[#2d3449] text-sm text-[#dae2fd] focus:border-[#5eead4] focus:outline-none"
+              className="w-full px-4 py-3 rounded-sm bg-[var(--surface)] border border-[var(--outline-variant)] text-sm text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
             />
           </div>
         ))}
 
         {/*  Stats & Impact Metric Controls */}
-        <div className="pt-2 border-t border-[#2d3449]/40 space-y-4">
+        <div className="pt-2 border-t border-[var(--outline-variant)]/40 space-y-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-wider text-[#5eead4] font-medium block">
+            <span className="font-mono text-xs uppercase tracking-wider text-[var(--primary)] font-medium block">
               Stats &amp; Impact Controls
             </span>
           </div>
@@ -169,31 +174,99 @@ export default function AboutModule({
                 accent: true,
               },
             ].map(({ labelName, labelTitle, labelDefault, valName, valTitle, valDefault, accent }) => (
-              <div key={labelName} className="p-3.5 rounded-xl bg-[#0b1326]/80 border border-[#2d3449] grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div key={labelName} className="p-3.5 rounded-sm bg-[var(--surface)]/80 border border-[var(--outline-variant)] grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-[#94a3b8] uppercase">{labelTitle}</label>
+                  <label className="text-[11px] font-mono text-[var(--on-surface-variant)] uppercase">{labelTitle}</label>
                   <input
                     type="text"
                     placeholder={labelDefault}
                     value={aboutData[labelName] ?? ""}
                     onChange={(e) => onChange({ ...aboutData, [labelName]: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#131b2e] border border-[#2d3449] text-sm font-mono text-[#dae2fd] focus:border-[#5eead4] focus:outline-none"
+                    className="w-full px-3 py-2 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)] text-sm font-mono text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-[#94a3b8] uppercase">{valTitle}</label>
+                  <label className="text-[11px] font-mono text-[var(--on-surface-variant)] uppercase">{valTitle}</label>
                   <input
                     type="text"
                     placeholder={valDefault}
                     value={aboutData[valName] ?? ""}
                     onChange={(e) => onChange({ ...aboutData, [valName]: e.target.value })}
-                    className={`w-full px-3 py-2 rounded-lg bg-[#131b2e] border border-[#2d3449] text-sm font-mono focus:border-[#5eead4] focus:outline-none ${accent ? "text-[#5eead4]" : "text-[#dae2fd]"
+                    className={`w-full px-3 py-2 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)] text-sm font-mono focus:border-[var(--primary)] focus:outline-none ${accent ? "text-[var(--primary)]" : "text-[var(--on-surface)]"
                       }`}
                   />
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Social Links Editor */}
+          <div className="pt-4 border-t border-[var(--outline-variant)] space-y-3">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-mono text-[var(--on-surface-variant)] uppercase">
+                  Social Links
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSocialLinksChange?.([
+                      ...socialLinks,
+                      {
+                        id: Date.now(),
+                        name: "GitHub",
+                        icon: "github",
+                        href: "https://",
+                        label: "GitHub",
+                        display_order: socialLinks.length + 1,
+                      },
+                    ])
+                  }
+                  className="apple-press px-2.5 py-1 rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-low)] hover:border-[var(--primary)] text-[11px] font-mono text-[var(--primary)]"
+                >
+                  + Add Link
+                </button>
+              </div>
+
+              <div className="space-y-2.5">
+                {socialLinks.map((link, idx) => (
+                  <div
+                    key={link.id ?? idx}
+                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-sm bg-[var(--surface-low)] border border-[var(--outline-variant)]"
+                  >
+                    <input
+                      type="text"
+                      placeholder="Platform (e.g. GitHub)"
+                      value={link.name}
+                      onChange={(e) => {
+                        const next = [...socialLinks];
+                        next[idx] = { ...link, name: e.target.value, icon: e.target.value.toLowerCase(), label: e.target.value };
+                        onSocialLinksChange?.(next);
+                      }}
+                      className="sm:col-span-4 px-2.5 py-1.5 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)] text-xs font-mono text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
+                    />
+                    <input
+                      type="url"
+                      placeholder="https://..."
+                      value={link.href}
+                      onChange={(e) => {
+                        const next = [...socialLinks];
+                        next[idx] = { ...link, href: e.target.value };
+                        onSocialLinksChange?.(next);
+                      }}
+                      className="sm:col-span-7 px-2.5 py-1.5 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)] text-xs font-mono text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => onSocialLinksChange?.(socialLinks.filter((_, i) => i !== idx))}
+                      className="sm:col-span-1 flex items-center justify-center p-1.5 rounded-sm text-[var(--on-surface-variant)] hover:text-red-600"
+                      aria-label="Remove social link"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">delete</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
         </div>
       </div>
     </form>

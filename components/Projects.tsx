@@ -100,18 +100,18 @@ export default function Projects({ projects }: ProjectsProps) {
 
                 {/* Left Thumbnail Column */}
                 {project.image_url && (
-                  <div className="z-10 sm:order-1 sm:col-span-2 sm:translate-y-1">
-                    <Image
-                      alt={project.image_alt || project.title}
-                      loading="lazy"
-                      width={200}
-                      height={48}
-                      src={project.image_url}
-                      className="aspect-video w-full object-cover rounded-xl border border-[var(--border-subtle)] transition group-hover:border-[var(--border-strong)]"
-                    />
-                  </div>
+                    <div className="z-10 sm:order-1 sm:col-span-2 sm:translate-y-1 flex items-center justify-center rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-low)] p-1.5 max-h-48 overflow-hidden">
+                      <Image
+                        alt={project.image_alt || project.title}
+                        loading="lazy"
+                        width={400}
+                        height={300}
+                        src={project.image_url}
+                        className="w-auto h-auto max-w-full max-h-44 object-contain rounded-sm"
+                      />
+                    </div>
                 )}
-              </div>
+                  </div>
             </li>
           ))}
         </ul>

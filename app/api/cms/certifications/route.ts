@@ -33,12 +33,18 @@ export async function POST(req: Request) {
       category,
       status,
       verify_url,
+      image_url,
       description,
       skills,
       display_order,
     } = body;
 
     const db = getDb();
+    try {
+      db.prepare("ALTER TABLE certifications ADD COLUMN image_url TEXT").run();
+    } catch {
+      // Column already exists
+    }
     const skillsJson = JSON.stringify(Array.isArray(skills) ? skills : []);
 
     const existing = db.prepare("SELECT id FROM certifications WHERE id = ?").get(id);
@@ -54,6 +60,7 @@ export async function POST(req: Request) {
             category = ?,
             status = ?,
             verify_url = ?,
+            image_url = ?,
             description = ?,
             skills = ?,
             display_order = ?
@@ -67,6 +74,7 @@ export async function POST(req: Request) {
         category || "Cloud",
         status || "Active & Verified",
         verify_url || "https://linkedin.com",
+        image_url || "",
         description,
         skillsJson,
         display_order || 0,
@@ -76,8 +84,8 @@ export async function POST(req: Request) {
       const newId = id || `cert-${Date.now()}`;
       db.prepare(`
         INSERT INTO certifications (
-          id, title, issuer, icon, year, date, category, status, verify_url, description, skills, display_order
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          id, title, issuer, icon, year, date, category, status, verify_url, image_url, description, skills, display_order
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(
         newId,
         title,
@@ -88,6 +96,7 @@ export async function POST(req: Request) {
         category || "Cloud",
         status || "Active & Verified",
         verify_url || "https://linkedin.com",
+        image_url || "",
         description,
         skillsJson,
         display_order || 0
@@ -95,6 +104,7 @@ export async function POST(req: Request) {
     }
 
     revalidatePath("/");
+    revalidatePath("/certificates");
     revalidatePath("/FNYmvVFOtibWurX9D6fYFxjSU4rLTi3g");
 
     return NextResponse.json({ success: true, message: "Certification saved successfully" });
@@ -123,6 +133,7 @@ export async function DELETE(req: Request) {
     db.prepare("DELETE FROM certifications WHERE id = ?").run(id);
 
     revalidatePath("/");
+    revalidatePath("/certificates");
     revalidatePath("/FNYmvVFOtibWurX9D6fYFxjSU4rLTi3g");
 
     return NextResponse.json({ success: true, message: "Certification deleted successfully" });

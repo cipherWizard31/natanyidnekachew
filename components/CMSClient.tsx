@@ -11,6 +11,7 @@ import type {
   SkillCategoryData,
   ArticleData,
   TestimonialData,
+  SocialLinkData,
 } from "@/lib/portfolio";
 import AboutModule from "./cms/modules/AboutModule";
 import ProjectsModule from "./cms/modules/ProjectsModule";
@@ -22,6 +23,7 @@ import type { CMSTab } from "./cms/types";
 
 interface CMSClientProps {
   initialAbout: AboutData;
+  initialSocialLinks?: SocialLinkData[];
   initialProjects: ProjectData[];
   initialExperiences: ExperienceData[];
   initialCertifications: CertificationData[];
@@ -32,6 +34,7 @@ interface CMSClientProps {
 
 export default function CMSClient({
   initialAbout,
+  initialSocialLinks = [],
   initialProjects,
   initialExperiences,
   initialCertifications,
@@ -45,6 +48,7 @@ export default function CMSClient({
 
   // About form state
   const [aboutData, setAboutData] = useState<AboutData>(initialAbout);
+  const [socialLinks, setSocialLinks] = useState<SocialLinkData[]>(initialSocialLinks);
   const [isSavingAbout, setIsSavingAbout] = useState(false);
 
   // Projects state
@@ -666,6 +670,29 @@ export default function CMSClient({
   // -------------------------------------------------------------
   // ABOUT HANDLER
   // -------------------------------------------------------------
+  const handleCertImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingImage(true);
+    setToast(null);
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const res = await fetch("/api/cms/upload", { method: "POST", body: formData });
+      const data = await res.json();
+      if (data.success) {
+        setCertForm((prev) => ({ ...prev, image_url: data.url }));
+        setToast({ type: "success", text: `Uploaded certificate image: ${data.url}` });
+      } else {
+        setToast({ type: "error", text: data.error || "Upload failed." });
+      }
+    } catch {
+      setToast({ type: "error", text: "Upload failed." });
+    } finally {
+      setIsUploadingImage(false);
+    }
+  };
+
   const handleSaveAbout = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSavingAbout(true);
@@ -675,7 +702,7 @@ export default function CMSClient({
       const res = await fetch("/api/cms/about", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(aboutData),
+        body: JSON.stringify({ ...aboutData, socialLinks }),
       });
       const data = await res.json();
       if (data.success) {
@@ -736,22 +763,6 @@ export default function CMSClient({
 
           {/* Vertical Module Navigation */}
           <nav className="flex lg:flex-col p-3 gap-1 overflow-x-auto lg:overflow-x-visible">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("about");
-                setToast(null);
-              }}
-              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center gap-3 shrink-0 whitespace-nowrap ${
-                activeTab === "about"
-                  ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
-                  : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
-              }`}
-            >
-              <span className="material-symbols-outlined text-[18px] shrink-0">badge</span>
-              <span>About / Profile</span>
-            </button>
-
             <div className="hidden lg:block px-3 pt-4 pb-1">
               <span className="font-mono text-[11px] text-[var(--on-surface-variant)] uppercase tracking-wider">
                 Content
@@ -761,14 +772,29 @@ export default function CMSClient({
             <button
               type="button"
               onClick={() => {
+                setActiveTab("about");
+                setToast(null);
+              }}
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center gap-3 shrink-0 whitespace-nowrap ${activeTab === "about"
+                  ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
+                  : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
+                }`}
+            >
+              <span className="material-symbols-outlined text-[18px] shrink-0">badge</span>
+              <span>About / Profile</span>
+            </button>
+
+
+            <button
+              type="button"
+              onClick={() => {
                 setActiveTab("projects");
                 setToast(null);
               }}
-              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${
-                activeTab === "projects"
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${activeTab === "projects"
                   ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
                   : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-[18px] shrink-0">folder_code</span>
@@ -783,11 +809,10 @@ export default function CMSClient({
                 setActiveTab("experience");
                 setToast(null);
               }}
-              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${
-                activeTab === "experience"
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${activeTab === "experience"
                   ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
                   : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-[18px] shrink-0">history_edu</span>
@@ -802,11 +827,10 @@ export default function CMSClient({
                 setActiveTab("certifications");
                 setToast(null);
               }}
-              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${
-                activeTab === "certifications"
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${activeTab === "certifications"
                   ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
                   : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-[18px] shrink-0">verified</span>
@@ -821,11 +845,10 @@ export default function CMSClient({
                 setActiveTab("skills");
                 setToast(null);
               }}
-              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center gap-3 shrink-0 whitespace-nowrap ${
-                activeTab === "skills"
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center gap-3 shrink-0 whitespace-nowrap ${activeTab === "skills"
                   ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
                   : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
-              }`}
+                }`}
             >
               <span className="material-symbols-outlined text-[18px] shrink-0">memory</span>
               <span>Tech Arsenal</span>
@@ -838,11 +861,10 @@ export default function CMSClient({
                 setToast(null);
                 refreshTestimonials();
               }}
-              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${
-                activeTab === "testimonials"
+              className={`apple-press px-3 py-2 rounded-sm text-sm font-medium transition-colors flex items-center justify-between gap-3 shrink-0 whitespace-nowrap ${activeTab === "testimonials"
                   ? "bg-[var(--secondary-container)] text-[var(--on-secondary-container)]"
                   : "text-[var(--on-surface-variant)] hover:bg-[var(--surface-low)] hover:text-[var(--on-surface)]"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-[18px] shrink-0">format_quote</span>
@@ -850,7 +872,7 @@ export default function CMSClient({
               </span>
               <span className="flex items-center gap-1.5">
                 {testimonialsList.filter((t) => t.status === "pending").length > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-sm bg-amber-500/20 text-amber-600 dark:text-amber-300 text-[10px] font-mono font-bold">
+                  <span className="px-1.5 py-0.5 rounded-sm bg-amber-500/20 text-amber-800 text-[10px] font-mono font-bold">
                     {testimonialsList.filter((t) => t.status === "pending").length}
                   </span>
                 )}
@@ -901,7 +923,7 @@ export default function CMSClient({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-mono text-[var(--text-secondary)] border border-[var(--border-subtle)] bg-[var(--bg-card)]"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm text-xs font-mono text-[var(--text-secondary)] border border-[var(--border-subtle)] bg-[var(--bg-card)]"
             >
               <span>Live</span>
               <span className="material-symbols-outlined text-[14px]">north_east</span>
@@ -911,7 +933,7 @@ export default function CMSClient({
                 onClick={currentSaveHandler}
                 disabled={currentSaveLoading}
                 type="button"
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-mono font-semibold disabled:opacity-50"
+                className="apple-press flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-[var(--primary)] text-[var(--on-primary)] text-xs font-mono font-semibold disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[15px]">
                   {currentSaveLoading ? "sync" : "cloud_upload"}
@@ -923,7 +945,7 @@ export default function CMSClient({
         </div>
         {toast && (
           <div
-            className={`mb-6 p-4 rounded-xl font-mono text-xs flex items-center justify-between border ${toast.type === "success"
+            className={`mb-6 p-4 rounded-sm font-mono text-xs flex items-center justify-between border ${toast.type === "success"
               ? "bg-[var(--primary)]/10 text-[var(--primary)] border-[var(--primary)]/30"
               : "bg-red-950/40 text-red-300 border-red-800/40"
               }`}
@@ -947,10 +969,13 @@ export default function CMSClient({
           <AboutModule
             aboutData={aboutData}
             initialAbout={initialAbout}
+            socialLinks={socialLinks}
+            onSocialLinksChange={setSocialLinks}
             isSaving={isSavingAbout}
             onChange={(updated) => setAboutData(updated)}
             onDiscard={() => {
               setAboutData(initialAbout);
+              setSocialLinks(initialSocialLinks);
               setToast(null);
             }}
             onSubmit={handleSaveAbout}
@@ -1012,6 +1037,8 @@ export default function CMSClient({
             selectedCertId={selectedCertId}
             newCertSkill={newCertSkill}
             isSaving={isSavingCert}
+            isUploadingImage={isUploadingImage}
+            onImageChange={handleCertImageFileChange}
             onSelectCert={handleSelectCert}
             onCreateNewCert={handleCreateNewCert}
             onDeleteCert={handleDeleteCert}

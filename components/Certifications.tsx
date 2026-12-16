@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import type { CertificationData } from "@/lib/portfolio";
 import { Arrow } from "./Arrow";
 
@@ -28,18 +30,32 @@ export default function Certifications({ certifications }: CertificationsProps) 
 
       <div>
         <ol className="space-y-4">
-          {certifications.map((cred) => (
+          {certifications.slice(0, 5).map((cred) => (
             <li key={cred.id}>
               <div
                 onClick={() => setSelectedCert(cred)}
                 className="apple-press group relative grid rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-lowest)] p-5 transition-colors hover:border-[var(--primary)] sm:grid-cols-8 sm:gap-8 md:gap-4 cursor-pointer"
               >
-                {/* Left Year/Date header */}
+                {/* Left Year/Date & Thumbnail */}
                 <header
-                  className="z-10 mb-2 mt-1 font-mono text-xs font-medium uppercase tracking-wide text-[var(--text-muted)] sm:col-span-2"
+                  className="z-10 mb-2 mt-1 sm:col-span-2 flex flex-col gap-2"
                   aria-label={cred.year || cred.date}
                 >
-                  {cred.year || cred.date}
+                  <span className="font-mono text-xs font-medium uppercase tracking-wide text-[var(--text-muted)]">
+                    {cred.year || cred.date}
+                  </span>
+                  {cred.image_url && (
+                    <div className="flex items-center justify-center rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-low)] p-1.5 max-h-36 overflow-hidden">
+                      <Image
+                        src={cred.image_url}
+                        alt={cred.title}
+                        width={300}
+                        height={200}
+                        loading="lazy"
+                        className="w-auto h-auto max-w-full max-h-32 object-contain rounded-sm"
+                      />
+                    </div>
+                  )}
                 </header>
 
                 {/* Right Content */}
@@ -60,12 +76,6 @@ export default function Certifications({ certifications }: CertificationsProps) 
                     {cred.description}
                   </p>
 
-                  <div className="mt-2 flex items-center gap-3 text-xs font-mono text-[var(--text-muted)]">
-                    {cred.status && (
-                      <span className="text-[var(--accent-text)]">● {cred.status}</span>
-                    )}
-                  </div>
-
                   {/* Skills */}
                   {cred.skills && cred.skills.length > 0 && (
                     <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills covered">
@@ -83,6 +93,23 @@ export default function Certifications({ certifications }: CertificationsProps) 
             </li>
           ))}
         </ol>
+
+        {/* View All Certificates Link */}
+        <div className="mt-10">
+          <Link
+            className="apple-press inline-flex items-center gap-1.5 rounded-sm border border-[var(--outline-variant)] bg-[var(--surface-lowest)] px-4 py-2.5 text-sm font-semibold text-[var(--on-surface)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors group/link"
+            href="/certificates"
+            aria-label="View All Certificates"
+          >
+            <span>
+              View All{" "}
+              <span className="inline-block">
+                Certificates
+                <Arrow />
+              </span>
+            </span>
+          </Link>
+        </div>
       </div>
 
       {/* Verification Modal dialog */}
@@ -119,17 +146,6 @@ export default function Certifications({ certifications }: CertificationsProps) 
             <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
               {selectedCert.description}
             </p>
-
-            <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] grid grid-cols-2 gap-3 text-xs font-mono">
-              <div>
-                <span className="text-[var(--text-muted)] block">Issued:</span>
-                <span className="text-[var(--text-primary)]">{selectedCert.date || selectedCert.year}</span>
-              </div>
-              <div>
-                <span className="text-[var(--text-muted)] block">Status:</span>
-                <span className="text-[var(--accent-text)]">{selectedCert.status || "Active"}</span>
-              </div>
-            </div>
 
             {selectedCert.verify_url && (
               <div className="mt-6">

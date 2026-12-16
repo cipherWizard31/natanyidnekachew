@@ -40,13 +40,13 @@ export default function SkillsModule({
   return (
     <div className="space-y-10">
       {/* Top Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#2d3449]/50">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--outline-variant)]/50">
         <div>
-          <h2 className="text-xl font-semibold text-[#dae2fd] flex items-center gap-2">
-            <span className="material-symbols-outlined text-[#5eead4] text-[22px]">terminal</span>
+          <h2 className="text-xl font-semibold text-[var(--on-surface)] flex items-center gap-2">
+            <span className="material-symbols-outlined text-[var(--primary)] text-[22px]">terminal</span>
             <span>Technical Arsenal &amp; Skill Matrix</span>
           </h2>
-          <p className="text-xs font-mono text-[#94a3b8] mt-1">
+          <p className="text-xs font-mono text-[var(--on-surface-variant)] mt-1">
             Categorized skills taxonomy displayed on your public portfolio.
           </p>
         </div>
@@ -58,12 +58,12 @@ export default function SkillsModule({
             placeholder="New category name..."
             value={newCategoryTitle}
             onChange={(e) => setNewCategoryTitle(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-[#131b2e] border border-[#2d3449] text-xs font-mono text-[#dae2fd] focus:border-[#5eead4] focus:outline-none"
+            className="px-3 py-1.5 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)] text-xs font-mono text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
           />
           <button
             type="button"
             onClick={onAddCategory}
-            className="px-3.5 py-1.5 rounded-lg bg-[#222a3d] hover:bg-[#2d3449] text-xs font-mono text-[#5eead4] transition-colors border border-[#5eead4]/30"
+            className="px-3.5 py-1.5 rounded-sm bg-[var(--surface-container)] hover:bg-[var(--outline-variant)] text-xs font-mono text-[var(--primary)] transition-colors border border-[var(--primary)]/30"
           >
             + Add Category
           </button>
@@ -75,14 +75,14 @@ export default function SkillsModule({
         {skillCategoriesList.map((category) => (
           <div
             key={category.id}
-            className="p-6 rounded-2xl bg-[#131b2e] border border-[#2d3449]/60 shadow-lg space-y-4"
+            className="p-6 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)]/60  space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-[#2d3449]/40 pb-3">
+            <div className="flex items-center justify-between border-b border-[var(--outline-variant)]/40 pb-3">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#94a3b8]">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--on-surface-variant)]">
                   TAXONOMY GROUP
                 </span>
-                <h3 className="text-base font-semibold text-[#5eead4]">{category.title}</h3>
+                <h3 className="text-base font-semibold text-[var(--primary)]">{category.title}</h3>
               </div>
               {skillCategoriesList.length > 1 && (
                 <button
@@ -97,11 +97,11 @@ export default function SkillsModule({
             </div>
 
             {/* Skills Pills */}
-            <div className="flex flex-wrap gap-2 min-h-[50px] p-3 rounded-xl bg-[#0b1326] border border-[#2d3449]">
+            <div className="flex flex-wrap gap-2 min-h-[50px] p-3 rounded-sm bg-[var(--surface)] border border-[var(--outline-variant)]">
               {category.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#222a3d] text-xs font-mono text-[#dae2fd] border border-[#2d3449]"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[var(--surface-container)] text-xs font-mono text-[var(--on-surface)] border border-[var(--outline-variant)]"
                 >
                   <span>{skill}</span>
                   <button
@@ -132,12 +132,12 @@ export default function SkillsModule({
                       onAddSkillToCat(category.id);
                     }
                   }}
-                  className="bg-transparent text-xs font-mono text-[#5eead4] px-2 py-1 focus:outline-none w-24"
+                  className="bg-transparent text-xs font-mono text-[var(--primary)] px-2 py-1 focus:outline-none w-24"
                 />
                 <button
                   type="button"
                   onClick={() => onAddSkillToCat(category.id)}
-                  className="text-xs font-mono text-[#5eead4] hover:underline"
+                  className="text-xs font-mono text-[var(--primary)] hover:underline"
                 >
                   + Add
                 </button>
@@ -148,14 +148,14 @@ export default function SkillsModule({
       </div>
 
       {/* Technical Writing & Publications Studio */}
-      <div className="pt-8 border-t border-[#2d3449]/50 space-y-6">
+      <div className="pt-8 border-t border-[var(--outline-variant)]/50 space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-[#dae2fd] flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#5eead4] text-[20px]">article</span>
+            <h3 className="text-lg font-semibold text-[var(--on-surface)] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[var(--primary)] text-[20px]">article</span>
               <span>Technical Writing &amp; Substack Publications</span>
             </h3>
-            <p className="text-xs font-mono text-[#94a3b8] mt-0.5">
+            <p className="text-xs font-mono text-[var(--on-surface-variant)] mt-0.5">
               Manage articles and essays linked to your Substack.
             </p>
           </div>
@@ -164,22 +164,22 @@ export default function SkillsModule({
         {/* Add New Article Form */}
         <form
           onSubmit={onSaveNewArticle}
-          className="p-5 rounded-2xl bg-[#131b2e] border border-[#2d3449]/60 grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
+          className="p-5 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)]/60 grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
         >
           <div className="md:col-span-5 space-y-1">
-            <label className="text-xs font-mono text-[#94a3b8] uppercase">Article Title</label>
+            <label className="text-xs font-mono text-[var(--on-surface-variant)] uppercase">Article Title</label>
             <input
               type="text"
               required
               placeholder="e.g. Mechanical Sympathy and Zero-Copy Serialization"
               value={newArticleForm.title || ""}
               onChange={(e) => setNewArticleForm((prev) => ({ ...prev, title: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-[#0b1326] border border-[#2d3449] text-sm text-[#dae2fd] focus:border-[#5eead4] focus:outline-none"
+              className="w-full px-3 py-2 rounded-sm bg-[var(--surface)] border border-[var(--outline-variant)] text-sm text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
             />
           </div>
 
           <div className="md:col-span-3 space-y-1">
-            <label className="text-xs font-mono text-[#94a3b8] uppercase">Publication / Channel</label>
+            <label className="text-xs font-mono text-[var(--on-surface-variant)] uppercase">Publication / Channel</label>
             <input
               type="text"
               required
@@ -187,12 +187,12 @@ export default function SkillsModule({
               onChange={(e) =>
                 setNewArticleForm((prev) => ({ ...prev, publication: e.target.value }))
               }
-              className="w-full px-3 py-2 rounded-lg bg-[#0b1326] border border-[#2d3449] text-sm font-mono text-[#dae2fd] focus:border-[#5eead4] focus:outline-none"
+              className="w-full px-3 py-2 rounded-sm bg-[var(--surface)] border border-[var(--outline-variant)] text-sm font-mono text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
             />
           </div>
 
           <div className="md:col-span-2 space-y-1">
-            <label className="text-xs font-mono text-[#94a3b8] uppercase">Read Time</label>
+            <label className="text-xs font-mono text-[var(--on-surface-variant)] uppercase">Read Time</label>
             <input
               type="text"
               required
@@ -200,7 +200,7 @@ export default function SkillsModule({
               onChange={(e) =>
                 setNewArticleForm((prev) => ({ ...prev, read_time: e.target.value }))
               }
-              className="w-full px-3 py-2 rounded-lg bg-[#0b1326] border border-[#2d3449] text-sm font-mono text-[#dae2fd] focus:border-[#5eead4] focus:outline-none"
+              className="w-full px-3 py-2 rounded-sm bg-[var(--surface)] border border-[var(--outline-variant)] text-sm font-mono text-[var(--on-surface)] focus:border-[var(--primary)] focus:outline-none"
             />
           </div>
 
@@ -208,7 +208,7 @@ export default function SkillsModule({
             <button
               type="submit"
               disabled={isSavingArticles}
-              className="w-full py-2 rounded-lg bg-[#5eead4] text-[#00675b] text-xs font-mono font-semibold hover:bg-[#b5fff0] transition-colors"
+              className="w-full py-2 rounded-sm bg-[var(--primary)] text-[var(--on-primary)] text-xs font-mono font-semibold hover:bg-[var(--primary-container)] transition-colors"
             >
               + Add Article
             </button>
@@ -220,11 +220,11 @@ export default function SkillsModule({
           {articlesList.map((art) => (
             <div
               key={art.id}
-              className="p-4 rounded-xl bg-[#131b2e] border border-[#2d3449]/50 flex items-center justify-between gap-4"
+              className="p-4 rounded-sm bg-[var(--surface-lowest)] border border-[var(--outline-variant)]/50 flex items-center justify-between gap-4"
             >
               <div>
-                <h4 className="text-sm font-medium text-[#dae2fd]">{art.title}</h4>
-                <p className="text-xs font-mono text-[#94a3b8] mt-1 flex items-center gap-2">
+                <h4 className="text-sm font-medium text-[var(--on-surface)]">{art.title}</h4>
+                <p className="text-xs font-mono text-[var(--on-surface-variant)] mt-1 flex items-center gap-2">
                   <span>{art.publication}</span>
                   <span>•</span>
                   <span>{art.read_time}</span>
@@ -238,7 +238,7 @@ export default function SkillsModule({
                   href={art.url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="px-2.5 py-1 rounded bg-[#222a3d] hover:bg-[#2d3449] text-xs font-mono text-[#5eead4]"
+                  className="px-2.5 py-1 rounded bg-[var(--surface-container)] hover:bg-[var(--outline-variant)] text-xs font-mono text-[var(--primary)]"
                 >
                   Visit ↗
                 </a>

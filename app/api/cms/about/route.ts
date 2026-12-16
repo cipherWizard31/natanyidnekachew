@@ -35,6 +35,7 @@ export async function POST(req: Request) {
       stat_apps_label = "Apps Built",
       stat_tech_label = "Tech",
       stat_users_label = "Total Users",
+      socialLinks,
     } = body;
 
     const db = getDb();
@@ -104,6 +105,22 @@ export async function POST(req: Request) {
         stat_tech_label,
         stat_users_label
       );
+    }
+
+    if (Array.isArray(socialLinks)) {
+      const updateSocials = db.transaction((links: Array<{ name?: string; icon?: string; href?: string; label?: string }>) => {
+        db.prepare("DELETE FROM social_links").run();
+        const insert = db.prepare(
+          "INSERT INTO social_links (name, icon, href, label, display_order) VALUES (?, ?, ?, ?, ?)"
+        );
+        links.forEach((link, idx) => {
+          if (link.href && link.href.trim()) {
+            const name = (link.name || link.label || "Link").trim();
+            insert.run(name, (link.icon || name.toLowerCase()).trim(), link.href.trim(), (link.label || name).trim(), idx + 1);
+          }
+        });
+      });
+      updateSocials(socialLinks);
     }
 
     revalidatePath("/");

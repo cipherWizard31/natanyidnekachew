@@ -81,10 +81,10 @@ export default function TestimonialsModule({
   return (
     <div className="space-y-6">
       {/* Header & Quick stats */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-2xl bg-[#171f33]/60 border border-[#2d3449]/60">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-sm bg-[var(--surface-low)]/60 border border-[var(--outline-variant)]/60">
         <div>
-          <h2 className="text-lg font-semibold text-[#dae2fd] flex items-center gap-2">
-            <span className="material-symbols-outlined text-[#5eead4] text-[22px]">
+          <h2 className="text-lg font-semibold text-[var(--on-surface)] flex items-center gap-2">
+            <span className="material-symbols-outlined text-[var(--primary)] text-[22px]">
               rate_review
             </span>
             <span>Testimonials &amp; Endorsement Reviews</span>
@@ -98,9 +98,9 @@ export default function TestimonialsModule({
               key={status}
               type="button"
               onClick={() => setFilter(status)}
-              className={`px-3 py-1.5 rounded-lg font-mono text-xs capitalize transition-all ${filter === status
-                  ? "bg-[#5eead4]/20 text-[#5eead4] border border-[#5eead4]/50 font-bold"
-                  : "bg-[#0b1326] text-[#94a3b8] hover:text-[#dae2fd] border border-[#2d3449]"
+              className={`px-3 py-1.5 rounded-sm font-mono text-xs capitalize transition-all ${filter === status
+                  ? "bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/50 font-bold"
+                  : "bg-[var(--surface)] text-[var(--on-surface-variant)] hover:text-[var(--on-surface)] border border-[var(--outline-variant)]"
                 }`}
             >
               {status}
@@ -110,7 +110,7 @@ export default function TestimonialsModule({
                 </span>
               )}
               {status === "approved" && (
-                <span className="ml-1.5 text-xs text-[#5eead4]/70">({approvedCount})</span>
+                <span className="ml-1.5 text-xs text-[var(--primary)]/70">({approvedCount})</span>
               )}
             </button>
           ))}
@@ -120,7 +120,7 @@ export default function TestimonialsModule({
       {/* Testimonials List */}
       <div className="space-y-4">
         {filtered.length === 0 ? (
-          <div className="p-10 text-center rounded-2xl bg-[#0b1326]/60 border border-[#2d3449]/40 text-slate-400 font-mono text-sm">
+          <div className="p-10 text-center rounded-sm bg-[var(--surface)]/60 border border-[var(--outline-variant)]/40 text-[var(--on-surface-variant)] font-mono text-sm">
             No testimonials found in the &ldquo;{filter}&rdquo; filter tab.
           </div>
         ) : (
@@ -133,21 +133,21 @@ export default function TestimonialsModule({
             return (
               <div
                 key={t.id}
-                className={`p-6 rounded-2xl border transition-all ${isPending
+                className={`p-6 rounded-sm border transition-all ${isPending
                     ? "bg-amber-950/10 border-amber-500/40 shadow-sm"
                     : isApproved
-                      ? "bg-[#171f33]/40 border-[#2d3449]/70"
+                      ? "bg-[var(--surface-low)]/40 border-[var(--outline-variant)]/70"
                       : "bg-red-950/10 border-red-900/30 opacity-75"
                   }`}
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                   <div className="space-y-2 flex-1">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#222a3d] border border-[#5eead4]/30 flex items-center justify-center font-bold text-sm text-[#5eead4]">
+                      <div className="w-9 h-9 rounded-full bg-[var(--surface-container)] border border-[var(--primary)]/30 flex items-center justify-center font-bold text-sm text-[var(--primary)]">
                         {t.name.charAt(0)}
                       </div>
                       <div>
-                        <h3 className="text-base font-semibold text-[#dae2fd] flex items-center gap-2">
+                        <h3 className="text-base font-semibold text-[var(--on-surface)] flex items-center gap-2">
                           <span>{t.name}</span>
                           <span
                             className={`px-2 py-0.5 rounded-full font-mono text-[11px] uppercase font-bold ${isApproved
@@ -160,20 +160,20 @@ export default function TestimonialsModule({
                             ● {t.status}
                           </span>
                         </h3>
-                        <p className="text-xs font-mono text-[#94a3b8]">
+                        <p className="text-xs font-mono text-[var(--on-surface-variant)]">
                           {t.role} {t.company && `at ${t.company}`}{" "}
                           {t.relationship && `(${t.relationship})`}
                         </p>
                       </div>
                     </div>
 
-                    <div className="text-sm text-slate-300 italic pt-2 pl-2 border-l-2 border-[#5eead4]/30 leading-relaxed">
+                    <div className="text-sm text-[var(--on-surface-variant)] italic pt-2 pl-2 border-l-2 border-[var(--primary)]/30 leading-relaxed">
                       &ldquo;{t.content}&rdquo;
                     </div>
 
-                    <div className="flex items-center gap-4 text-xs font-mono text-slate-400 pt-1">
+                    <div className="flex items-center gap-4 text-xs font-mono text-[var(--on-surface-variant)] pt-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-slate-500">Rating:</span>
+                        <span className="text-[var(--outline)]">Rating:</span>
                         <StarRatingDisplay rating={t.rating ?? 5} showValue className="w-3.5 h-3.5" />
                       </div>
                       {t.created_at && <span>Submitted: {t.created_at}</span>}
@@ -187,7 +187,7 @@ export default function TestimonialsModule({
                         type="button"
                         disabled={isLoading}
                         onClick={() => handleUpdateStatus(t, "approved")}
-                        className="px-3.5 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-mono text-xs font-bold transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                        className="px-3.5 py-2 rounded-sm bg-teal-400 hover:bg-teal-300 text-slate-950 font-mono text-xs font-bold transition-colors flex items-center gap-1.5 disabled:opacity-50"
                       >
                         <span className="material-symbols-outlined text-[16px]">
                           check_circle
@@ -201,7 +201,7 @@ export default function TestimonialsModule({
                         type="button"
                         disabled={isLoading}
                         onClick={() => handleUpdateStatus(t, "rejected")}
-                        className="px-3 py-2 rounded-xl bg-[#222a3d] hover:bg-amber-950/50 text-amber-300 border border-amber-500/30 font-mono text-xs transition-colors flex items-center gap-1 disabled:opacity-50"
+                        className="px-3 py-2 rounded-sm bg-[var(--surface-container)] hover:bg-amber-950/50 text-amber-300 border border-amber-500/30 font-mono text-xs transition-colors flex items-center gap-1 disabled:opacity-50"
                       >
                         <span className="material-symbols-outlined text-[16px]">
                           block
@@ -215,7 +215,7 @@ export default function TestimonialsModule({
                         type="button"
                         disabled={isLoading}
                         onClick={() => handleUpdateStatus(t, "pending")}
-                        className="px-3 py-2 rounded-xl bg-[#222a3d] hover:bg-[#2d3449] text-slate-300 font-mono text-xs transition-colors flex items-center gap-1 disabled:opacity-50"
+                        className="px-3 py-2 rounded-sm bg-[var(--surface-container)] hover:bg-[var(--outline-variant)] text-[var(--on-surface-variant)] font-mono text-xs transition-colors flex items-center gap-1 disabled:opacity-50"
                       >
                         <span className="material-symbols-outlined text-[16px]">
                           undo
@@ -228,7 +228,7 @@ export default function TestimonialsModule({
                       type="button"
                       disabled={isLoading}
                       onClick={() => handleDelete(t.id, t.name)}
-                      className="p-2 rounded-xl text-red-400 hover:bg-red-950/40 border border-transparent hover:border-red-900/40 transition-colors"
+                      className="p-2 rounded-sm text-red-400 hover:bg-red-950/40 border border-transparent hover:border-red-900/40 transition-colors"
                       title="Delete Testimonial"
                     >
                       <span className="material-symbols-outlined text-[18px]">

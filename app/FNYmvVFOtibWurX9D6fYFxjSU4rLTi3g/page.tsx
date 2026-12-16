@@ -16,6 +16,7 @@ export default function CMSPage() {
   return (
     <CMSClient
       initialAbout={data.about}
+      initialSocialLinks={data.socialLinks}
       initialProjects={data.projects}
       initialExperiences={data.experiences}
       initialCertifications={data.certifications}

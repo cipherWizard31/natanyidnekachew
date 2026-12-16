@@ -201,6 +201,41 @@ export default function Home() {
           <Testimonials testimonials={data.testimonials} />
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t border-[var(--outline-variant)] bg-[var(--surface-lowest)]">
+        <div className="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 text-xs font-mono text-[var(--on-surface-variant)]">
+            <span className="w-2 h-2 bg-[var(--primary)] inline-block rounded-none" aria-hidden="true" />
+            <span className="font-semibold text-[var(--on-surface)]">{profile.name}</span>
+            <span>·</span>
+            <span>{profile.title}</span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {socialLinks.map((social) => (
+              <a
+                key={social.id}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`${social.label || social.name} (opens in a new tab)`}
+                title={social.label || social.name}
+                className="apple-press inline-flex items-center justify-center w-8 h-8 rounded-sm border border-[var(--outline-variant)] bg-[var(--surface)] text-[var(--on-surface-variant)] hover:text-[var(--primary)] hover:border-[var(--primary)]"
+              >
+                <SocialIcon name={social.name} className="h-4 w-4" />
+              </a>
+            ))}
+            <a
+              href="#top"
+              className="apple-press inline-flex items-center gap-1 px-3 py-1.5 rounded-sm border border-[var(--outline-variant)] bg-[var(--surface)] text-xs font-mono text-[var(--on-surface-variant)] hover:text-[var(--primary)] hover:border-[var(--primary)]"
+            >
+              <span>Top</span>
+              <span className="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_upward</span>
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

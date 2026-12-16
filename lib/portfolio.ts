@@ -74,6 +74,7 @@ export interface CertificationData {
   category: string;
   status: string;
   verify_url: string;
+  image_url?: string;
   description: string;
   skills: string[];
   display_order: number;

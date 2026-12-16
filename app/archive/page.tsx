@@ -1,5 +1,4 @@
 import Link from "next/link";
-import SpotlightBackground from "@/components/SpotlightBackground";
 import { Arrow } from "@/components/Arrow";
 import { getPortfolioData } from "@/lib/portfolio";
 import type { Metadata } from "next";
@@ -32,10 +31,7 @@ export default function ArchivePage() {
 
   return (
     <div className="relative min-h-screen">
-      {/* Interactive spotlight cursor effect */}
-      <SpotlightBackground />
-
-      <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-24">
+      <div className="mx-auto min-h-screen max-w-[1200px] px-6 py-12 font-sans md:py-20">
         <a
           href="#content"
           className="absolute left-0 top-0 block -translate-x-full rounded bg-[var(--accent)] px-4 py-3 text-sm font-bold uppercase tracking-widest text-white focus-visible:translate-x-0 z-50 transition"
@@ -70,9 +66,9 @@ export default function ArchivePage() {
         </h1>
 
         {/* Responsive Table */}
-        <div className="mt-12 overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] backdrop-blur-sm">
+        <div className="mt-12 overflow-x-auto rounded-xl bg-[var(--bg-card)]">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-sidebar)] px-6 py-5 backdrop-blur-md">
+            <thead className="sticky top-0 z-10 border-b border-[var(--outline-variant)] bg-[var(--surface-translucent)] backdrop-blur-md">
               <tr>
                 <th className="py-4 pl-6 pr-8 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">Year</th>
                 <th className="py-4 pr-8 text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">Project</th>
@@ -103,7 +99,7 @@ export default function ArchivePage() {
                     </td>
 
                     {/* Project Name (with mobile-only made_at and built_with fallback) */}
-                    <td className="py-4 pr-4 align-top font-semibold leading-snug text-slate-200">
+                    <td className="py-4 pr-4 align-top font-semibold leading-snug text-[var(--text-primary)]">
                       <div>
                         <div className="block sm:hidden">
                           {hasUrl ? (
@@ -111,7 +107,7 @@ export default function ArchivePage() {
                               href={project.url}
                               target="_blank"
                               rel="noreferrer noopener"
-                              className="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 group/link"
+                              className="inline-flex items-baseline font-medium leading-tight text-[var(--accent-text)] hover:text-[var(--accent-text-hover)] group/link"
                             >
                               <span>
                                 {project.title}{" "}
